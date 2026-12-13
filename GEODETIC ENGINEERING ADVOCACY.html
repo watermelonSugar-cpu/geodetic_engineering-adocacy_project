@@ -1,172 +1,286 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Geodetic Engineering Advocacy</title>
 <style>
-  body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background-color: #f2f7f2;
-    color: #333;
-  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: Arial, sans-serif; background: #f2f7f2; color: #333; line-height: 1.6; }
 
-  .header {
-    background-color: #2e6b4f;
-    color: white;
-    text-align: center;
-    padding: 50px 20px;
-  }
+  .header { background: #2e6b4f; color: white; text-align: center; padding: 50px 20px; }
+  .header h1 { margin: 0 0 10px; font-size: 34px; }
+  .header p { margin: 0; font-size: 18px; }
 
-  .header h1 {
-    margin: 0 0 10px 0;
-  }
+  .nav { background: #1f4a37; position: sticky; top: 0; z-index: 10; text-align: center; padding: 6px; }
+  .nav a { color: white; text-decoration: none; display: inline-block; padding: 6px 10px; font-size: 14px; }
+  .nav a:hover { background: #2e6b4f; border-radius: 4px; }
 
-  .header p {
-    margin: 0;
-    font-size: 18px;
-  }
+  .section { max-width: 900px; margin: 30px auto; padding: 25px; background: white; border-left: 6px solid #2e6b4f; border-radius: 8px; }
+  .section h2 { color: #2e6b4f; margin-top: 0; }
+  .section h3 { color: #1f4a37; }
 
-  .section {
-    max-width: 800px;
-    margin: 30px auto;
-    padding: 25px;
-    background-color: white;
-    border-left: 6px solid #2e6b4f;
-    border-radius: 8px;
-  }
+  .cards { display: flex; flex-wrap: wrap; gap: 15px; }
+  .card { flex: 1 1 230px; background: #f2f7f2; border: 2px solid #2e6b4f; border-radius: 10px; padding: 15px; }
+  .card h3 { margin-top: 0; }
 
-  .section h2 {
-    color: #2e6b4f;
-    margin-top: 0;
-  }
+  details { background: #f2f7f2; border: 1px solid #b7d3c3; border-radius: 6px; margin-bottom: 8px; padding: 10px 14px; }
+  summary { cursor: pointer; font-weight: bold; color: #1f4a37; }
+  details[open] { background: #e8f5e9; }
 
-  .section li {
-    margin-bottom: 8px;
-  }
+  .tabs button { background: #dcebe2; border: none; padding: 10px 14px; margin: 0 4px 6px 0; border-radius: 6px; cursor: pointer; font-size: 15px; }
+  .tabs button.active { background: #2e6b4f; color: white; }
+  .tabpanel { display: none; background: #f2f7f2; padding: 15px; border-radius: 8px; }
+  .tabpanel.show { display: block; }
 
-  .myth {
-    background-color: #fdecea;
-    border-left: 5px solid #c0392b;
-    padding: 10px 15px;
-    margin-bottom: 8px;
-    border-radius: 5px;
-  }
+  .flip { flex: 1 1 260px; min-height: 150px; border-radius: 10px; padding: 15px; cursor: pointer; background: #fdecea; border-left: 6px solid #c0392b; user-select: none; }
+  .flip.revealed { background: #e8f5e9; border-left-color: #2e6b4f; }
+  .hint { font-size: 13px; color: #777; }
 
-  .fact {
-    background-color: #e8f5e9;
-    border-left: 5px solid #2e6b4f;
-    padding: 10px 15px;
-    margin-bottom: 8px;
-    border-radius: 5px;
-  }
+  .timeline details { border-left: 5px solid #2e6b4f; }
 
-  .cta {
-    background-color: #2e6b4f;
-    color: white;
-    text-align: center;
-    padding: 40px 20px;
-  }
+  .quiz-q { margin-bottom: 18px; }
+  .quiz-q button { display: block; width: 100%; text-align: left; margin: 5px 0; padding: 10px; border: 1px solid #b7d3c3; background: #f2f7f2; border-radius: 6px; cursor: pointer; font-size: 15px; }
+  .quiz-q button.right { background: #c8e6c9; border-color: #2e6b4f; }
+  .quiz-q button.wrong { background: #f8d0cc; border-color: #c0392b; }
+  .score { font-weight: bold; font-size: 18px; color: #2e6b4f; }
 
-  .cta h2 {
-    margin-top: 0;
-  }
+  .btn { background: #2e6b4f; color: white; border: none; padding: 10px 18px; border-radius: 6px; cursor: pointer; font-size: 15px; }
 
-  .footer {
-    background-color: #1f4a37;
-    color: white;
-    text-align: center;
-    padding: 15px;
-    font-size: 14px;
-  }
+  .cta { background: #2e6b4f; color: white; text-align: center; padding: 40px 20px; }
+  .footer { background: #1f4a37; color: white; text-align: center; padding: 15px; font-size: 14px; }
+  .footer p { margin: 4px 0; }
+  #topBtn { position: fixed; bottom: 20px; right: 20px; display: none; background: #2e6b4f; color: white; border: none; border-radius: 50%; width: 44px; height: 44px; font-size: 20px; cursor: pointer; }
+  @media (max-width: 600px) { .header h1 { font-size: 26px; } .section { margin: 15px 10px; padding: 18px; } }
 </style>
 </head>
 <body>
 
-<!-- HEADER -->
-<div class="header">
+<div class="header" id="top">
   <h1>GEODETIC ENGINEERING</h1>
   <p>"Mapping the Land, Building the Future"</p>
 </div>
 
-<!-- 2. QUESTIONS PEOPLE ALREADY HAVE -->
-<div class="section">
+<div class="nav">
+  <a href="#what">What is it?</a>
+  <a href="#different">Differences</a>
+  <a href="#do">What we do</a>
+  <a href="#history">History</a>
+  <a href="#laws">Laws</a>
+  <a href="#myths">Myth vs Fact</a>
+  <a href="#quiz">Quiz</a>
+  <a href="#career">Career</a>
+</div>
+
+<!-- WHAT IS IT -->
+<div class="section" id="what">
   <h2>What is Geodetic Engineering?</h2>
-  <p>
-    Geodetic Engineering is the field that deals with measuring, mapping, and
-    studying the Earth's surface. Geodetic engineers use tools like total
-    stations, GPS/GNSS, drones, and satellite data to find the exact location,
-    shape, and size of land and the features on it.
-  </p>
+  <p>Geodetic Engineering is the field that deals with measuring, mapping, and studying the Earth's surface. Geodetic engineers find the exact position, shape, and size of land and the features on it, using tools such as total stations, GPS/GNSS receivers, drones, and satellite data.</p>
+  <p>Under Philippine law, geodetic engineering practice includes gathering and processing physical data about the Earth's surface to define land boundaries and produce maps and plans. Their work comes before construction, land titling, and many planning decisions.</p>
+  <h3>Key terms (tap to open)</h3>
+  <details><summary>Geodesy</summary>The science of measuring and understanding the Earth's shape, its gravity, and the positions of points on it.</details>
+  <details><summary>Surveying</summary>Measuring distances, angles, and elevations to determine where points are on or near the Earth's surface.</details>
+  <details><summary>Cadastral survey</summary>A survey that defines property boundaries and lot lines, used for land titles and records.</details>
+  <details><summary>GNSS (GPS)</summary>Satellite navigation systems that let a receiver compute its position anywhere on Earth.</details>
+  <details><summary>GIS</summary>Geographic Information System: software that stores, analyzes, and displays map data in layers.</details>
+  <details><summary>Remote sensing</summary>Collecting information about the Earth from a distance, using satellites, aircraft, or drones.</details>
+  <details><summary>Datum</summary>A reference system that all coordinates and heights are measured from. In the Philippines, the official horizontal system is the Philippine Reference System of 1992 (PRS92).</details>
 </div>
 
-<div class="section">
+<!-- DIFFERENCES -->
+<div class="section" id="different">
   <h2>How Is It Different from Civil Engineering or Architecture?</h2>
-  <ul>
-    <li><b>Geodetic Engineering:</b> measures and maps the land, and defines where things are and where boundaries lie.</li>
-    <li><b>Civil Engineering:</b> designs and oversees the construction of structures such as roads, bridges, and buildings.</li>
-    <li><b>Architecture:</b> designs buildings, focusing on their look, layout, and use.</li>
-  </ul>
+  <div class="cards">
+    <div class="card"><h3>Geodetic Engineering</h3><p>Measures and maps the land. Defines where things are and where boundaries lie.</p></div>
+    <div class="card"><h3>Civil Engineering</h3><p>Designs and supervises structures such as roads, bridges, and buildings.</p></div>
+    <div class="card"><h3>Architecture</h3><p>Designs buildings, focusing on their look, layout, comfort, and use.</p></div>
+  </div>
+  <p>These fields work together. A geodetic engineer provides the accurate measurements and maps first, then civil engineers and architects design on top of them.</p>
 </div>
 
-<div class="section">
+<!-- WHAT THEY DO (TABS) -->
+<div class="section" id="do">
   <h2>What Do Geodetic Engineers Actually Do?</h2>
-  <ul>
-    <li><b>Land surveying:</b> determine property boundaries and prepare survey plans.</li>
-    <li><b>Mapping and GIS:</b> create maps and analyze spatial data for planning.</li>
-    <li><b>Construction layout:</b> mark the exact positions for roads, bridges, and buildings.</li>
-    <li><b>Remote sensing:</b> use satellite images to monitor land, water, and the environment.</li>
-    <li><b>Disaster support:</b> produce hazard maps for floods, drought, and landslides.</li>
-  </ul>
+  <p class="hint">Tap a button to learn more.</p>
+  <div class="tabs">
+    <button class="active" onclick="showTab(event,'t1')">Land Surveying</button>
+    <button onclick="showTab(event,'t2')">Mapping &amp; GIS</button>
+    <button onclick="showTab(event,'t3')">Construction</button>
+    <button onclick="showTab(event,'t4')">Remote Sensing</button>
+    <button onclick="showTab(event,'t5')">Disaster Support</button>
+  </div>
+  <div class="tabpanel show" id="t1"><b>Land surveying:</b> Geodetic engineers determine property boundaries, place boundary markers, and prepare survey plans and technical descriptions used for land titles. Accurate surveys prevent overlapping claims and land disputes.</div>
+  <div class="tabpanel" id="t2"><b>Mapping and GIS:</b> They produce topographic and thematic maps and build GIS databases that show land use, roads, water, and zoning. Local governments use these maps for planning and development.</div>
+  <div class="tabpanel" id="t3"><b>Construction layout:</b> Before a road, bridge, or building is built, geodetic engineers mark its exact position and elevation on the ground, and later check that the structure was built where the plans say.</div>
+  <div class="tabpanel" id="t4"><b>Remote sensing:</b> They analyze satellite images and drone data, for example Sentinel-2 or Landsat, to monitor forests, watersheds, land surface temperature, and changes in land cover over time.</div>
+  <div class="tabpanel" id="t5"><b>Disaster support:</b> Hazard maps for floods, landslides, drought, and coastal changes help communities prepare. After a disaster, updated maps and surveys support rescue, recovery, and rebuilding.</div>
+
+  <h3>Where do they work?</h3>
+  <div class="cards">
+    <div class="card"><b>Government</b><br>DENR, Land Management offices, NAMRIA, LGUs, DPWH.</div>
+    <div class="card"><b>Construction</b><br>Site surveys, project layout, and quality checks.</div>
+    <div class="card"><b>Mapping firms</b><br>Land surveys, GIS services, and aerial mapping.</div>
+    <div class="card"><b>Disaster and environment agencies</b><br>Hazard mapping and monitoring.</div>
+  </div>
 </div>
 
-<div class="section">
-  <h2>Where Do They Work?</h2>
-  <ul>
-    <li><b>Government agencies:</b> land management, mapping, and planning offices.</li>
-    <li><b>Construction companies:</b> site surveys and project layout.</li>
-    <li><b>Mapping and surveying companies:</b> land surveys, GIS, and aerial mapping.</li>
-    <li><b>Disaster agencies:</b> hazard mapping and monitoring.</li>
-  </ul>
+<!-- HISTORY -->
+<div class="section" id="history">
+  <h2>History of Geodetic Engineering in the Philippines</h2>
+  <p class="hint">Tap each year to read more.</p>
+  <div class="timeline">
+    <details><summary>1894: Maura Law</summary>During the Spanish period, this land reform aimed to organize land titling and required surveys to describe land. It is an early example of the need for measured, recorded land boundaries.</details>
+    <details><summary>Early 1900s: American period survey offices</summary>The American government set up offices for public land surveys and for mapping the coasts and islands, laying the base for modern surveying and mapping in the country.</details>
+    <details><summary>1902: Land Registration Act (Act No. 496)</summary>Introduced the Torrens system, where registered land is backed by a title. Titles depend on accurate surveys of the land.</details>
+    <details><summary>1913: Cadastral Act (Act No. 2259)</summary>Allowed the government to survey and title whole areas (cadastral surveys), not just single lots.</details>
+    <details><summary>1936: Public Land Act (Commonwealth Act No. 141)</summary>Set the rules for classifying, surveying, and disposing of public lands.</details>
+    <details><summary>1965: Republic Act No. 4374 (Geodetic Engineering Law)</summary>Recognized geodetic engineering as a profession. Qualified practitioners were called "Geodetic Engineers," replacing the term "Surveyor." The same period saw surveying groups join together to form the Geodetic Engineers of the Philippines (GEP).</details>
+    <details><summary>1978: Property Registration Decree (P.D. 1529)</summary>Updated and combined land registration laws. Survey plans prepared by geodetic engineers remain key documents in registering land.</details>
+    <details><summary>1987: NAMRIA created</summary>The National Mapping and Resource Information Authority was formed to be the country's central mapping agency, combining earlier mapping bodies.</details>
+    <details><summary>1992 to 1993: Philippine Reference System of 1992 (PRS92)</summary>A modern, GPS-based coordinate system for the whole country, adopted so that surveys and maps use one common reference.</details>
+    <details><summary>1998: Republic Act No. 8560</summary>The Philippine Geodetic Engineering Act of 1998 repealed the 1965 law and set new rules for the practice of the profession under the Professional Regulation Commission (PRC).</details>
+    <details><summary>2003: Republic Act No. 9200</summary>Amended RA 8560, signed on March 28, 2003.</details>
+    <details><summary>2021: Republic Act No. 11573</summary>Improved the process of confirming imperfect land titles and includes penalties for geodetic engineers who knowingly prepare false projection maps.</details>
+  </div>
 </div>
 
-<div class="section">
-  <h2>Why Should I Care?</h2>
-  <p>
-    Geodetic engineering affects everyday life. Accurate surveys help prevent
-    land disputes, safe roads and buildings start with correct measurements,
-    and maps help communities prepare for floods, drought, and other disasters.
-  </p>
+<!-- LAWS -->
+<div class="section" id="laws">
+  <h2>Laws Governing Geodetic Engineering</h2>
+  <details><summary>Republic Act No. 8560: Philippine Geodetic Engineering Act of 1998</summary>
+    Approved on February 26, 1998. It regulates the practice of geodetic engineering in the Philippines, creates the Professional Regulatory Board of Geodetic Engineering under the PRC, covers licensure examinations and registration, and sets penalties for illegal practice. It repealed RA 4374.</details>
+  <details><summary>Republic Act No. 9200: Amendment to RA 8560</summary>Approved on March 28, 2003. It amended certain provisions of the Philippine Geodetic Engineering Act of 1998.</details>
+  <details><summary>Republic Act No. 4374: Geodetic Engineering Law (1965)</summary>The first law to recognize geodetic engineering as a profession, approved on June 19, 1965. It was later repealed by RA 8560.</details>
+  <details><summary>Presidential Decree No. 1529: Property Registration Decree</summary>Governs the registration of land titles. Approved survey plans are part of the requirements.</details>
+  <details><summary>Commonwealth Act No. 141: Public Land Act</summary>Governs how public lands are classified, surveyed, and disposed of.</details>
+  <details><summary>Republic Act No. 11573 (2021)</summary>Improved the confirmation of imperfect land titles and added penalties for false projection maps prepared by geodetic engineers.</details>
+  <p class="hint">Why this matters: only a licensed Geodetic Engineer may sign and seal survey plans, which is why using a licensed professional protects your property.</p>
 </div>
 
-<!-- 3. REAL-LIFE EXAMPLES -->
-<div class="section">
-  <h2>Real-Life Examples</h2>
-  <ul>
-    <li><b>Property boundaries and land titles:</b> surveys prevent land disputes.</li>
-    <li><b>Roads, bridges, and buildings:</b> construction starts with accurate layout.</li>
-    <li><b>Flood and drought maps:</b> GIS and satellite data help communities prepare.</li>
-    <li><b>Phone navigation:</b> GPS/GNSS is part of the same science.</li>
-  </ul>
-</div>
-
-<!-- 4. MYTH VS FACT -->
-<div class="section">
+<!-- MYTH VS FACT -->
+<div class="section" id="myths">
   <h2>Myth vs. Fact</h2>
-  <div class="myth"><b>Myth:</b> "Geodetic engineers just measure land."</div>
-  <div class="fact"><b>Fact:</b> They also use drones, satellites, and GIS to map, monitor, and plan.</div>
+  <p class="hint">Tap a card to reveal the fact. Tap again to go back to the myth.</p>
+  <div class="cards">
+    <div class="flip" onclick="flip(this)" data-myth="Myth: &quot;Geodetic engineers just measure land.&quot;" data-fact="Fact: They also use drones, satellites, and GIS to map, monitor, and plan. Their work supports construction, land titling, and disaster preparedness."></div>
+    <div class="flip" onclick="flip(this)" data-myth="Myth: &quot;Geodetic engineering is the same as civil engineering.&quot;" data-fact="Fact: They are separate professions. Geodetic engineers measure and map the land, while civil engineers design and build structures."></div>
+    <div class="flip" onclick="flip(this)" data-myth="Myth: &quot;Anyone with a GPS can do a land survey.&quot;" data-fact="Fact: Legal land surveys must be done and signed by a licensed Geodetic Engineer. A phone GPS is not accurate enough for boundaries."></div>
+    <div class="flip" onclick="flip(this)" data-myth="Myth: &quot;Surveying is outdated because of Google Maps.&quot;" data-fact="Fact: Google Maps is not legally accurate for boundaries. Digital maps and GPS rely on the same geodetic science, and surveyors are still needed to define legal lot lines."></div>
+    <div class="flip" onclick="flip(this)" data-myth="Myth: &quot;Geodetic engineers only work outdoors.&quot;" data-fact="Fact: Fieldwork is only part of the job. They also process data, use GIS software, and prepare plans and maps in the office."></div>
+    <div class="flip" onclick="flip(this)" data-myth="Myth: &quot;There are few jobs for geodetic engineers.&quot;" data-fact="Fact: They can work in government, construction, mapping companies, environmental and disaster agencies, and as private practitioners."></div>
+  </div>
 </div>
 
-<!-- 5. CALL TO ACTION -->
+<!-- TOOLS -->
+<div class="section" id="tools">
+  <h2>Tools and Technology</h2>
+  <div class="cards">
+    <div class="card"><b>Total station</b><br>Measures angles and distances very precisely.</div>
+    <div class="card"><b>GNSS receiver</b><br>Uses satellites to find accurate coordinates.</div>
+    <div class="card"><b>Drones (UAV)</b><br>Capture aerial images for mapping large areas quickly.</div>
+    <div class="card"><b>GIS and satellite imagery</b><br>Analyze land cover, heat, and changes over time.</div>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div class="section" id="quiz">
+  <h2>Test Your Knowledge</h2>
+  <div id="quizBox"></div>
+  <p class="score" id="score"></p>
+  <button class="btn" onclick="buildQuiz()">Restart quiz</button>
+</div>
+
+<!-- CAREER -->
+<div class="section" id="career">
+  <h2>Become a Geodetic Engineer</h2>
+  <ol>
+    <li>Finish the degree program: Bachelor of Science in Geodetic Engineering.</li>
+    <li>Pass the Geodetic Engineer Licensure Examination given by the Professional Regulation Commission (PRC).</li>
+    <li>Take the oath and register with the PRC to receive your license and seal.</li>
+    <li>Work in government, a private firm, or practice independently, and keep learning new technology.</li>
+  </ol>
+  <h3>Did you know?</h3>
+  <ul>
+    <li>The phone navigation you use every day relies on the same satellite science geodetic engineers use.</li>
+    <li>Many land disputes start from unclear or overlapping surveys.</li>
+    <li>Satellite data can show which areas of a city get hottest during El Niño.</li>
+  </ul>
+</div>
+
 <div class="cta">
   <h2>Join the Advocacy</h2>
   <p>Hire a licensed Geodetic Engineer for your land survey.</p>
   <p>Consider Geodetic Engineering as a career.</p>
 </div>
 
-<!-- FOOTER -->
 <div class="footer">
-  <p>Made by: Alnajer Esmael | Geodetic Engineering Student | Western Mindanao State University</p>
+  <p>Made by: Alnajer Esmael | Geodetic Engineering | Western Mindanao State University</p>
+  <p>Sources: PRC (prc.gov.ph), lawphil.net, Senate of the Philippines legislative library. Please verify legal details with official sources.</p>
 </div>
+
+<button id="topBtn" onclick="window.scrollTo(0,0)" title="Back to top">&#8593;</button>
+
+<script>
+  // Tabs
+  function showTab(e, id) {
+    var panels = document.querySelectorAll('.tabpanel');
+    var btns = document.querySelectorAll('.tabs button');
+    for (var i = 0; i < panels.length; i++) panels[i].classList.remove('show');
+    for (var j = 0; j < btns.length; j++) btns[j].classList.remove('active');
+    document.getElementById(id).classList.add('show');
+    e.target.classList.add('active');
+  }
+
+  // Myth vs Fact cards
+  var flips = document.querySelectorAll('.flip');
+  for (var k = 0; k < flips.length; k++) flips[k].innerHTML = flips[k].getAttribute('data-myth');
+  function flip(el) {
+    el.classList.toggle('revealed');
+    el.innerHTML = el.classList.contains('revealed') ? el.getAttribute('data-fact') : el.getAttribute('data-myth');
+  }
+
+  // Quiz
+  var questions = [
+    { q: "Which law is the Philippine Geodetic Engineering Act of 1998?", a: ["RA 4374", "RA 8560", "PD 1529"], c: 1 },
+    { q: "Which law first recognized geodetic engineering as a profession (1965)?", a: ["RA 4374", "RA 9200", "RA 11573"], c: 0 },
+    { q: "Who regulates the licensure of geodetic engineers?", a: ["DENR", "PRC", "NAMRIA"], c: 1 },
+    { q: "Which tool uses satellites to find coordinates?", a: ["GNSS receiver", "Measuring tape", "Compass"], c: 0 },
+    { q: "Who designs and supervises the construction of structures?", a: ["Geodetic engineer", "Civil engineer", "Surveyor only"], c: 1 }
+  ];
+  var correct = 0, answered = 0;
+  function buildQuiz() {
+    correct = 0; answered = 0;
+    document.getElementById('score').innerHTML = '';
+    var html = '';
+    for (var i = 0; i < questions.length; i++) {
+      html += '<div class="quiz-q"><b>' + (i + 1) + '. ' + questions[i].q + '</b>';
+      for (var j = 0; j < questions[i].a.length; j++) {
+        html += '<button onclick="answer(this,' + i + ',' + j + ')">' + questions[i].a[j] + '</button>';
+      }
+      html += '</div>';
+    }
+    document.getElementById('quizBox').innerHTML = html;
+  }
+  function answer(btn, qi, ai) {
+    var box = btn.parentNode;
+    if (box.getAttribute('data-done')) return;
+    box.setAttribute('data-done', '1');
+    var btns = box.getElementsByTagName('button');
+    btns[questions[qi].c].classList.add('right');
+    if (ai === questions[qi].c) { correct++; } else { btn.classList.add('wrong'); }
+    answered++;
+    if (answered === questions.length) {
+      document.getElementById('score').innerHTML = 'Your score: ' + correct + ' / ' + questions.length;
+    }
+  }
+  buildQuiz();
+
+  // Back to top button
+  window.onscroll = function () {
+    document.getElementById('topBtn').style.display = window.scrollY > 300 ? 'block' : 'none';
+  };
+</script>
 
 </body>
 </html>
